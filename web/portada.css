@@ -1,0 +1,51 @@
+/* ============ PORTADA ============
+   Capas, de atrás hacia delante: muro, .cam (la foto), #tablaH (la tabla), .cam.del (limpiaparabrisas) y las letras.
+   Estas variables colocan la foto sin esperar a JavaScript. portada.js las lee y mueve la cámara desde ahí.
+   --W ancho del rótulo · --cw ancho de la foto · --cx y --cy dónde cae el centro de la tabla */
+#inicio{position:relative;background:#143a6e;color:var(--crema);--alto:100svh;--W:min(31.5vw,60svh,600px);--cw:max(209svh,126vw);--cx:77vw;--cy:max(35svh,9.8vw + 70px)}
+#inicio.viaje{height:calc(var(--alto) + 95svh)}
+.escena{position:sticky;top:0;height:var(--alto);min-height:560px;overflow:hidden;isolation:isolate}
+.lente,.muroH{position:absolute;inset:0}.muroH{width:100%;height:100%;max-width:none;object-fit:cover;object-position:0 0}
+.cam{position:absolute;width:var(--cw);aspect-ratio:2576/1449;left:calc(var(--cx) - .7692*var(--cw));top:calc(var(--cy) - .1676*var(--cw));transform-origin:0 0;pointer-events:none}.cam img{position:absolute;max-width:none}.cam .bus{inset:0;width:100%;height:100%}
+.cam .t0{left:69.022%;top:12.836%;width:15.45%;height:34.645%}.cam .limpia{left:67.158%;top:44.168%;width:10.171%;height:4.348%}
+/* capas propias: el acercamiento lo hace la tarjeta gráfica */
+.viaje .cam,.viaje #tablaH{will-change:transform}
+/* la tabla: un solo objeto que pasa de estar en perspectiva en el parabrisas a estar de frente */
+#vidrio{position:absolute;inset:0;pointer-events:none}#tablaH{position:absolute;left:0;top:0;width:1000px;height:1262px;transform-origin:0 0;visibility:hidden}#tablaH.ve{visibility:visible}#tablaH .cuerpo{position:absolute;inset:0;transform-origin:50% 4%}#tablaH canvas{position:absolute;max-width:none}#tablaH .cara{inset:0;width:100%;height:100%}#tablaH .atras{left:-15%;top:-12%;width:130%;height:auto}
+/* el cielo y la calle se oscurecen un poco para que se lean el menú y el pie */
+.escena::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#0b2446cc,#0b244600 116px),linear-gradient(0deg,#0a1a33 12px,#0a1a3300 140px);opacity:var(--v,1)}
+.letras{position:absolute;z-index:3;left:var(--m);top:50%;translate:0 calc(-50% + 22px);width:var(--W)}
+.titulo{position:relative}
+/* rótulo: como en las tablas, cada renglón llena el ancho */
+.rotulo{container-type:inline-size;font-weight:400!important;letter-spacing:0!important;word-spacing:0!important;line-height:1!important;font-size:inherit!important;text-transform:uppercase;margin:0}.rotulo span{display:block;white-space:nowrap}
+.rotulo .r1{font-family:Plantilla;font-size:13.95cqw;line-height:1}.rotulo .r2{font-family:Cartel;font-size:22.1cqw;line-height:1.02;color:var(--mostaza)}.rotulo .r3{font-family:Egipcia;font-size:11.25cqw;line-height:1.06}
+.luego .r1{font-size:11.95cqw}.luego .r2{font-size:21.5cqw}
+.letras p.di{margin:clamp(12px,2svh,22px) 0 0;font-size:clamp(17px,1.3vw,21px);line-height:1.45;max-width:34ch}
+.luego{position:absolute;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
+#rapida{margin-top:clamp(16px,3svh,30px)}#rapida label{display:block;font-weight:600;font-size:17px;margin-bottom:8px}
+/* el campo es otro renglón de la tabla: la franja negra de las vías */
+#rapida input{display:block;width:100%;min-height:66px;margin:0;padding:4px 18px 0;border:2px solid var(--crema);border-radius:4px;background:#1d1b1a;color:var(--mostaza);font:400 clamp(27px,2.3vw,36px)/1 Cartel,sans-serif;letter-spacing:.02em;text-transform:uppercase}#rapida input::placeholder{color:#c9a866;opacity:1}#rapida input:focus-visible{outline:3px solid var(--mostaza);outline-offset:3px;border-color:var(--crema)}
+.caminos{display:grid;grid-template-columns:1fr 1.12fr;gap:10px;margin-top:10px}.caminos .boton{min-height:58px;padding:3px 12px 0;white-space:nowrap;font-size:clamp(16px,1.2vw,18px)}/* manda «Ver las tablas». En cuanto alguien escribe su destino, manda «Diseña tu tabla» */.caminos .boton::before{background:var(--crema)}.caminos .haz,#rapida:has(#voy:not(:placeholder-shown)) .mira{background:#0b2446b3;color:var(--crema);box-shadow:inset 0 0 0 2px var(--crema)}.caminos .mira,#rapida:has(#voy:not(:placeholder-shown)) .haz{background:var(--mostaza);color:var(--tinta);box-shadow:none}.caminos .boton:hover{color:var(--tinta)}.caminos .boton:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nota{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;white-space:nowrap}#cambia{min-height:44px;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}#cambia:hover{text-underline-offset:.5em}
+/* la buseta del avance de página entra cuando esta ya se fue */
+html.en-portada #bus{opacity:0}
+html.antes :is(#cab,.letras,.nota){visibility:hidden}
+/* pantalla alta y ancha: la tableta echada, la ventana casi cuadrada */
+@media(min-width:1001px) and (max-aspect-ratio:4/3){#inicio{--cx:78vw;--cw:max(135vw,166svh);--cy:36svh}.cam:not(.del){-webkit-mask:linear-gradient(transparent,#000 7%);mask:linear-gradient(transparent,#000 7%)}}
+/* móvil y tableta en vertical: rótulo arriba, la buseta en medio y el campo abajo, junto al pulgar.
+   Al abrirse el teclado, la tabla queda justo encima de lo que se escribe */
+@media(max-width:1000px) and (min-aspect-ratio:1/3) and (max-aspect-ratio:1/1){
+ #inicio{--W:min(100vw - 2*var(--m),44svh,560px);--zt:calc(144px + .48*var(--W));--zb:226px;--zh:calc(max(var(--alto),620px) - var(--zt) - var(--zb));--sh:min(.94*var(--zh),47vw);--cw:max(5.139*var(--sh),218vw);--cx:50vw;--cy:calc(var(--zt) + .5*var(--zh))}
+ #inicio.viaje{height:calc(max(var(--alto),620px) + 75svh)}.escena{min-height:620px}
+ .cam:not(.del){-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
+ .letras{position:static;translate:none;width:auto}.titulo{position:absolute;z-index:3;left:var(--m);top:70px;width:var(--W)}.letras p.di{width:calc(100vw - 2*var(--m));margin-top:8px;font-size:16.5px;line-height:1.38;max-width:44ch}.luego{bottom:auto;top:0}
+ #rapida{position:absolute;z-index:3;left:0;right:0;bottom:0;margin:0;padding:14px var(--m) 46px;background:#0f2c56}#rapida label{margin-bottom:5px;font-size:16px}#rapida input{min-height:58px;font-size:27px}.caminos .boton{min-height:54px;font-size:16.5px}
+ .nota{bottom:0;height:46px;font-size:12.5px}#cambia{font-size:15px}
+ .escena::after{background:linear-gradient(#143a6e 0,#143a6e calc(var(--zt) - 34px),#143a6e00 calc(var(--zt) + 26px))}
+}
+@media(max-width:1000px) and (min-width:600px) and (max-aspect-ratio:1/1){.titulo{top:88px}#inicio{--zt:calc(160px + .45*var(--W));--zb:210px;--sh:min(.8*var(--zh),44vw)}#rapida{padding-inline:var(--m)}#rapida>*{max-width:620px}.letras p.di{max-width:none;font-size:18px}}
+/* teléfonos bajos: el rótulo cede sitio a la tabla */
+@media(max-width:599px) and (max-height:720px){#inicio{--W:min(100vw - 2*var(--m),37svh)}.luego p.di{display:none}}
+@media(max-width:374px){.caminos .boton{font-size:15px;padding-inline:6px}.nota span{font-size:11.5px}}
+/* teléfono echado */
+@media(max-height:560px) and (min-aspect-ratio:1/1){#inicio{--W:min(32vw,86svh);--cx:79vw;--cy:50svh;--cw:max(300svh,130vw)}.escena{min-height:330px}.letras{translate:0 calc(-50% + 14px)}.letras p.di{display:none}.luego p.di{display:none}#rapida{margin-top:10px}#rapida label{font-size:15px;margin-bottom:4px}#rapida input{min-height:46px;font-size:22px}.caminos{margin-top:8px}.caminos .boton{min-height:46px;font-size:15px}.escena::after{background:linear-gradient(#0b2446f2 20px,#0b244600 92px),linear-gradient(0deg,#0a1a33 8px,#0a1a3300 96px)}.nota{bottom:4px;justify-content:flex-end}#cambia{display:none}}

@@ -1,0 +1,7 @@
+Sonido del acordeón (snd/acordeon.mp3)
+Muestras del soundfont Fluid R3 GM, en la versión de https://github.com/gleitz/midi-js-soundfonts
+Licencia: Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/us/
+Cambios: recortadas, igualadas de volumen y preparadas para sostener la nota.
+
+La caja y la guacharaca se generan en el navegador. La melodía está escrita para esta página.
+three.js: MIT. Lenis: MIT. GSAP: licencia estándar de GSAP.

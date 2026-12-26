@@ -1,0 +1,91 @@
+/* ============ VIDA: color y movimiento. Los colores son los esmaltes de las tablas. ============ */
+:root{--papel:#f4e9cf;--cal:#d9cfbf;--rojo:#b3261b;--mostaza:#f2b632;--verde:#124a35;--azul:#1c4580;--crema:#f7ecd2;--suave:#5f5140;--expo:cubic-bezier(.16,1,.3,1)}
+h1,h2,#oficio h3,#fechas b{font-family:Archivo,Arial Narrow,sans-serif;font-weight:880;font-stretch:78%;letter-spacing:-.022em;word-spacing:.07em;line-height:.96}
+h1,h2{font-size:clamp(42px,5.6vw,98px)}
+#cab.baja{background:var(--crema)}.marca{font-family:Cartel,sans-serif;font-weight:400;font-size:25px;letter-spacing:.01em}
+/* botones de esmalte: al pasar, la mostaza entra desde abajo */
+.boton{position:relative;overflow:hidden;isolation:isolate;background:var(--rojo);color:var(--crema);transition:color .35s,transform .45s var(--expo)}.boton::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--mostaza);transform:translateY(102%);transition:transform .5s var(--expo)}.boton:hover{background:var(--rojo);color:var(--tinta)}.boton:hover::before{transform:none}.boton:active{background:var(--rojo);transform:scale(.97)}
+
+#cab nav a,.claves button,.ops span,#combos button,#bases button{transition:color .3s,background .3s,transform .45s var(--expo),opacity .3s}
+#cab nav a{position:relative}#cab nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:var(--rojo);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--expo)}#cab nav a:is(:hover,[aria-current])::after{transform:none;transform-origin:left}#cab nav a:is(:hover,[aria-current]){text-decoration:none}
+/* cada sección asoma con la media luna de una tabla */
+#leer,#archivo,#disena,#cultura,#encargo{position:relative}.luna{position:absolute;z-index:3;left:50%;bottom:calc(100% - 1px);width:clamp(150px,15vw,240px);aspect-ratio:476/200;margin-left:calc(clamp(150px,15vw,240px)/-2);transform-origin:50% 100%;pointer-events:none}.luna svg{width:100%;height:100%}.luna b{position:absolute;inset:16% 0 0;display:grid;place-items:center;font:400 clamp(40px,4.4vw,70px)/1 Plantilla,sans-serif}
+/* cómo se lee: mostaza */
+#leer{background:var(--mostaza)}#leer .fuente,.claves span{color:#3d2f12}.claves button{border-color:#1f1b1740}.claves button:last-child{border-color:#1f1b1740}.claves button[aria-pressed=true]{border-top-color:var(--tinta)}.claves b{font-family:Archivo;font-weight:850;font-stretch:82%;font-size:23px}.claves button:is(:hover,[aria-pressed=true]) b{text-decoration:none}.claves button[aria-pressed=true]{transform:translateX(14px)}.claves button::before{content:"";position:absolute;left:-14px;top:12px;bottom:10px;width:5px;background:var(--rojo);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--expo)}.claves button{position:relative}.claves button[aria-pressed=true]::before{transform:none}
+#foco{transition:opacity .5s}
+@media(min-width:1001px){.pieza{height:100svh;overflow:hidden}.pieza img,#foco{position:absolute;inset:auto;left:50%;top:50%;translate:-50% -50%;max-width:none;height:auto;aspect-ratio:1200/1440}#leer .txt{padding-top:70px;padding-bottom:40px}.entra{margin:14px 0 clamp(14px,2.6svh,30px)}.claves button{padding:clamp(9px,1.5svh,15px) 0 clamp(7px,1.3svh,13px)}}
+/* archivo */
+.muro{overflow:hidden}
+/* diseña: la pared coge el color de tu tabla */
+.mesa::before{content:"";position:absolute;inset:0;background:var(--tu,#17573d);mix-blend-mode:soft-light;opacity:.75;transition:background .9s}.mesa.conFoto::before{display:none}#mia{z-index:1}.sitio{z-index:2}
+.ops input:checked+span{background:var(--rojo);border-color:var(--rojo)}.ops label:active span,#combos button:active{transform:scale(.94)}input:focus,textarea:focus{border-color:var(--rojo)}
+/* cultura: verde de tabla */
+#cultura{background:var(--verde);color:var(--crema);padding-bottom:clamp(110px,12vw,190px)}#cultura .fuente{color:#c6d3bd}
+#oficio h3{font-size:clamp(38px,4.6vw,78px)}#oficio li{transition:opacity .5s,transform .8s var(--expo)}#oficio li.on{transform:translateX(18px)}#oficio li.on h3{color:var(--mostaza)}.obra img{transform:scale(1.08);transition:opacity .8s,transform 1.6s var(--expo)}.obra img.ve{transform:none}
+#fechas b{display:block;font-family:Plantilla;font-weight:400;font-size:clamp(84px,14.5vw,250px);line-height:.86;color:var(--mostaza);letter-spacing:0}#fechas>div:last-child b{color:#ef7f3c}#fechas>div{border:0;padding:0}#fechas p{margin-top:18px;font-size:clamp(17px,1.3vw,20px)}
+/* encargo: rojo */
+#encargo{background:var(--rojo);color:var(--crema)}#encargo input:not([type=radio]),#encargo textarea{background:#8e1a11;border-color:#ecb3a4}#encargo ::placeholder{color:#f3cbbf}#encargo .ops span{border-color:#ecb3a4}#encargo .ops input:checked+span{background:var(--mostaza);color:var(--tinta);border-color:var(--mostaza)}#encargo .boton{background:var(--mostaza);color:var(--tinta)}#encargo .boton::before{background:var(--crema)}#encargo .fuente,.pasos{color:#fadfd2}.pasos li::before{font-family:Plantilla;font-size:26px;line-height:1;top:0;color:var(--mostaza)}.pasos b{color:#fff}pre{background:#8e1a11}#mini{transform-origin:50% 4%}
+footer{background:var(--tinta);color:#d8cdbb;padding-top:clamp(40px,5vw,80px);overflow:hidden}footer>div{border-color:#5a5046}.firma{display:block;width:100%;margin-bottom:clamp(18px,2vw,34px);overflow:hidden}.firma svg{width:100%;height:auto;overflow:visible}
+/* la buseta que recorre la página */
+#bus{position:fixed;z-index:15;left:0;right:0;bottom:0;height:4px;pointer-events:none;opacity:0;transition:opacity .5s}#bus.anda{opacity:1}#bus i{position:absolute;inset:0;background:var(--tinta)}#bus i+i{background:var(--mostaza);transform:scaleX(0);transform-origin:left}#bus div{position:absolute;left:0;bottom:3px;width:74px;height:40px;will-change:transform}#bus .buseta{transition:scale .5s var(--expo)}#bus.vuelve .buseta{scale:-1 1}
+body:has(dialog[open]) #bus{opacity:0}#quieto{min-height:44px}#quieto:hover{text-decoration:underline}
+/* explorador y menú */
+#visor{background-color:var(--cal)}#menu{background:var(--mostaza)}#menu nav a{font-family:Archivo;font-weight:880;font-stretch:78%;font-size:clamp(38px,11vw,60px);line-height:.98;border-color:#1f1b1740}
+@media(max-width:1000px){.claves button[aria-pressed=true]{transform:none;padding-left:14px}.claves button::before{left:0}#bus div{width:56px;height:30px}.luna{width:132px;margin-left:-66px}.luna b{font-size:38px}#leer .luna{display:none}#fechas{gap:60px}#oficio li.on{transform:none}#fechas b{font-size:33vw}}
+@media(max-height:560px) and (min-width:600px){.luna{width:110px;margin-left:-55px}.luna b{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+main{overflow-x:clip}
+footer{padding-bottom:58px}footer>.firma{display:block;border:0;padding:0}
+footer nav{flex-wrap:wrap;gap:4px 24px}footer nav a,#quieto{white-space:nowrap}#oficio li{opacity:.74}
+/* mientras escribes, la buseta no tapa el campo */
+body:has(:is(input:not([type=radio],[type=color],[type=range]),textarea):focus) #bus{opacity:0}
+/* el hueco de la barra de desplazamiento toma el color de lo que hay delante */
+html:has(#visor[open]){background:var(--cal)}html:has(#menu[open]){background:var(--mostaza)}html:has(#intro),html.intro{background:var(--rojo)}
+
+/* ============ intro: la pantalla es una tabla y la buseta se la lleva ============ */
+html.intro{overflow:hidden}html.intro::before{content:"";position:fixed;inset:0;z-index:98;background:var(--rojo)}
+#intro{position:fixed;inset:0;z-index:99;overflow:hidden;cursor:pointer}#intro .telon{position:absolute;inset:0;background:var(--rojo);will-change:clip-path}#intro .telon svg{position:absolute;inset:0;width:100%;height:100%}#intro .banda{position:absolute;top:-10%;bottom:-10%;left:0;width:9vw;background:var(--mostaza);transform:translateX(-30vw);will-change:transform}#intro .carro{position:absolute;left:0;bottom:-1.5vh;height:min(62vh,58vw);aspect-ratio:560/300;will-change:transform}
+#intro button{position:absolute;right:var(--m);bottom:16px;z-index:3;padding:3px 18px 0;border-radius:4px;background:var(--tinta);color:var(--crema);font-weight:600;font-size:16px}
+#mias{border-top:1px solid var(--linea);padding-top:16px}#mias p{font-size:16px;font-weight:500;margin-bottom:12px}#mias>div{display:flex;flex-wrap:wrap;gap:16px}#mias>div>div{position:relative;width:78px}#mias canvas{width:100%;height:auto;filter:drop-shadow(2px 3px 2px #0005);transition:translate .4s var(--expo)}#mias button:hover canvas{translate:0 -4px}#mias .quita{position:absolute;right:-12px;top:-14px;width:44px;height:44px;text-align:center;font-size:19px;line-height:1}#mias .quita::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--crema);border:1px solid #8d8478;z-index:-1}#mias>div>div{isolation:isolate}
+
+/* ============ la buseta: render 3D, con las ruedas aparte para que giren ============ */
+.buseta{position:relative;width:100%;aspect-ratio:560/300;filter:drop-shadow(0 .5px .6px #0008)}.buseta img{position:absolute;max-width:none}.buseta .caja{inset:0;width:100%;height:100%}.buseta .rueda{width:13.57%;aspect-ratio:1;height:auto;top:73.3%;left:14.29%}.buseta .rueda+.rueda{left:72.86%}#intro .buseta{filter:drop-shadow(0 14px 12px #0006)}
+/* ============ Heyner, el costeño: escena en vivo sobre la foto ============ */
+#heyner{position:relative;height:56.25vw;min-height:640px;overflow:hidden;background:#1d5a94;color:var(--crema)}
+#heyner .plano{position:absolute;right:0;bottom:0;width:max(100%,1138px);aspect-ratio:16/9;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#heyner .plano>img{width:100%;height:100%;max-width:none;pointer-events:none}
+#escenario{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}.viva #escenario{opacity:1}#teclado{position:absolute;left:43.5%;top:45%;width:8%;height:41%;touch-action:none}
+#heyner::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#0a2a4ee0,#0a2a4e99 28%,#0a2a4e00 48%);pointer-events:none}
+#notas{position:absolute;z-index:3;right:var(--m);bottom:26px;display:flex;gap:4px;opacity:0;pointer-events:none;transition:opacity .25s}#notas:focus-within,.fija #notas{opacity:1;pointer-events:auto}#notas button{min-width:48px;min-height:48px;padding:3px 8px 0;border-radius:4px;background:var(--crema);color:var(--tinta);font-weight:600;font-size:16px;touch-action:none}#notas button:active{background:var(--mostaza)}#notas button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.quien{position:absolute;z-index:2;left:var(--m);top:50%;translate:0 -52%;width:min(27vw,520px)}.quien p{margin-top:15px;font-size:clamp(16px,1.16vw,21px);line-height:1.48;max-width:37ch}.quien h2{font-size:clamp(50px,min(6vw,12svh),124px)}.quien .cita{margin-top:18px;font-family:Archivo,Arial Narrow,sans-serif;font-weight:800;font-stretch:84%;font-size:clamp(21px,1.75vw,32px);line-height:1.12;color:var(--mostaza);max-width:17ch}.quien audio{display:block;width:100%;margin-top:14px}
+.quien .pista{display:flex;align-items:center;gap:16px;margin-top:22px}.quien .pista p{margin:0;font-size:clamp(15px,1.02vw,17px);line-height:1.4}.quien .pista .boton{flex:none;background:var(--mostaza);color:var(--tinta);white-space:nowrap}.quien .pista .boton::before{background:var(--crema)}
+@media(max-width:1180px),(max-aspect-ratio:5/4){#heyner{height:auto;min-height:0;background:#1f649f;display:flex;flex-direction:column}#heyner::before{display:none}.quien{display:contents}.quien>*{position:relative;z-index:2;margin-left:var(--m)!important;margin-right:var(--m)!important}.quien h2{order:0;padding-top:64px;margin-bottom:0}.quien .cita{order:1;max-width:none;margin-top:12px}#heyner .plano{order:2;position:relative;width:118%;margin-left:-18%;margin-top:-6%;flex:none}.quien .pista{order:3;margin-top:20px}.quien p{order:4;max-width:60ch;font-size:17px}.quien>p:last-of-type{padding-bottom:52px}#heyner .plano :is(img,#escenario){-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}.quien audio{order:3;width:auto}}
+@media(max-width:599px){#heyner .plano{width:196%;margin-left:-84%;margin-top:-4%}.quien h2{font-size:clamp(56px,18vw,88px);padding-top:52px}.quien .cita{font-size:22px}#notas{left:46%;right:auto;gap:2px}#notas button{min-width:24px;padding:3px 3px 0;font-size:13px}}
+@media(max-width:1180px),(max-aspect-ratio:5/4){.quien .pista{padding:0}}
+/* ============ cómo se lee: la tabla se va pintando ============ */
+#pintada{opacity:0;transition:opacity .4s}#pintada.ve{opacity:1}
+@media(min-width:1001px){.pieza #pintada{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(max(100%,83.34svh),124%);max-width:none;height:auto;aspect-ratio:1200/1440}}
+@media(max-width:1000px){#leer .pieza #pintada{position:absolute;left:50%;top:50%;translate:-50% -50%;width:auto;max-width:none;height:52svh;aspect-ratio:1200/1440}}
+@media(max-height:560px) and (min-width:600px){#leer .pieza #pintada{height:118svh}}
+/* ============ el banco: el oficio con sus herramientas ============ */
+#banco{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}#banco.ve{opacity:1}
+#cultura .cabeza{padding:0}#cultura .cabeza p{color:#dfe6d6}#oficio{margin-top:clamp(34px,4vw,70px)}#oficio li{min-height:72svh}
+@media(max-width:1000px){#oficio li{min-height:52svh}}
+/* las tablas se cuelgan una a una */
+#riel :is(.descolgada,.llega) i{visibility:visible}#riel .descolgada .cuelga{opacity:0}#riel .llega .cuelga{animation:llega 1.7s cubic-bezier(.37,0,.63,1) both}@keyframes llega{0%{opacity:0;transform:translate(6%,-26%) rotate(-13deg) scale(1.14)}9%{opacity:1}19%{transform:none;animation-timing-function:ease-out}23%{transform:translateY(1.2%)}27%{transform:none}38%{transform:rotate(4.2deg)}54%{transform:rotate(-2.6deg)}70%{transform:rotate(1.4deg)}86%{transform:rotate(-.6deg)}100%{transform:none}}#riel .descolgada span{opacity:0!important}
+/* diseñador corto: lo que casi nadie toca, plegado */
+.mas>summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;gap:10px;border-block:1px solid var(--linea);list-style:none}.mas>summary::-webkit-details-marker{display:none}.mas>summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1}.mas[open]>summary::after{content:"−"}.mas[open]{gap:22px}
+/* ============ nada se corta ============ */
+dialog{width:100%}
+/* la tabla de «Cómo se lee» entra entera en su mitad */
+@media(min-width:1001px){.pieza{background:#c8c2b8}.pieza img,#foco{width:min(max(100%,83.34svh),124%)!important}}
+/* móvil y tableta: las nueve tablas en cuadrícula, sin deslizar a los lados */
+@media(max-width:1000px){.muro{overflow:visible;background:var(--cal)}#riel{width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(34px,7vw,64px) clamp(12px,4vw,44px);padding:clamp(26px,6vw,60px) var(--m) clamp(56px,10vw,96px);background:url(img/pared0.webp) 50% 0/cover}#riel>img{display:none}#riel button{position:relative;left:auto!important;top:auto!important;width:auto!important;height:auto!important;aspect-ratio:1/1.255}#riel button i{visibility:visible}#riel button .hueco{display:none}#riel button span{top:calc(100% + 7px);font-size:clamp(12.5px,3.3vw,16px)}}
+/* en móvil y tableta el botón queda debajo de la tabla, no encima */
+
+.obra img:first-child{opacity:1}
+
+/* ============ portada: la buseta en el andén ============ */
+
+#cab:not(.baja){color:var(--crema)}#cab:not(.baja) nav a::after{background:var(--mostaza)}
+
+
