@@ -4,7 +4,9 @@
 
 **The route signs of Bogotá's old buses, made to order.**
 
-[**Open the site**](https://danyvhz.github.io/HEYNER-RUTAS/) · [Design a sign](https://danyvhz.github.io/HEYNER-RUTAS/#disena) · [See the signs](https://danyvhz.github.io/HEYNER-RUTAS/#archivo)
+<a href="https://danyvhz.github.io/HEYNER-RUTAS/"><img src="docs/cta-site.svg" alt="Open the site" width="240"></a>
+<a href="https://danyvhz.github.io/HEYNER-RUTAS/#disena"><img src="docs/cta-design.svg" alt="Design a sign" width="240"></a>
+<a href="https://danyvhz.github.io/HEYNER-RUTAS/#archivo"><img src="docs/cta-gallery.svg" alt="See the signs" width="240"></a>
 
 <a href="https://danyvhz.github.io/HEYNER-RUTAS/"><img src="docs/portada.jpg" alt="Landing page: a green and cream Bogotá minibus with a route sign in its windshield, next to the question «¿Te acuerdas de la tabla de tu buseta?»" width="900"></a>
 
