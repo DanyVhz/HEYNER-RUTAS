@@ -5,6 +5,13 @@ HTML, CSS y JavaScript, sin compilación. La web está en `web/`.
 ## Cambiar datos del negocio
 Todo está en `web/config.js`. Lo que se deja vacío sale en la página como «…» y el mensaje de WhatsApp lo pregunta.
 
+## Qué falta pedirle a Heyner
+Mensaje listo para copiar:
+
+> Hola, Heyner. Para terminar la página me faltan unos datos tuyos: ¿desde qué precio haces una tabla?, ¿en qué medidas y materiales?, ¿cuánto tardas?, ¿haces envíos y a dónde? ¿Me mandas también fotos de tablas hechas por ti y del taller, y me confirmas que las puedo publicar?
+
+Cada respuesta va en su campo de `web/config.js`. Con precios, plazos y fotos ya puestos, cambia `PRUEBA = True` a `False` en `publicar.py` para que Google muestre la web.
+
 ## Poner fotos reales
 1. Guárdalas en `web/fotos/`, en `.webp` o `.jpg`, con 1600 px de lado mayor como mucho.
 2. Añádelas en `config.js` a `trabajos` (tablas terminadas) o a `taller` (proceso), con `permiso: true`. Sin ese permiso no salen.
