@@ -29,7 +29,7 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&l
   <div class="lente"><img class="muroH" src="img/muro.webp" width="1400" height="1175" alt=""><div class="cam"><img class="bus" src="img/h1.webp" srcset="img/h1-m.webp 1500w, img/h1-g.webp 1900w, img/h1.webp 2576w" sizes="(max-width:1000px) 230vw, 130vw" width="2576" height="1449" alt="Una buseta verde y crema junto a un andén de Bogotá, con una tabla de ruta en el parabrisas. Imagen de ambiente." fetchpriority="high"><img class="t0" src="img/h_tabla.webp" width="398" height="502" alt="Tabla de ruta a Usaquén"></div>
     <div id="vidrio"><div id="tablaH" role="img" aria-label="Tabla de muestra: Usaquén"><div class="cuerpo"></div></div></div><div class="cam del"><img class="limpia" src="img/h_limpia.webp" width="262" height="63" alt=""></div></div>
   <div class="letras"><div class="titulo"><h1 class="rotulo"><span class="r1">¿Te acuerdas</span> <span class="r2">de la tabla</span> <span class="r3">de tu buseta?</span></h1><p class="di">Heyner Navarro las pintaba para los buses de Bogotá. Hoy te hace la tuya.</p>
-    <div class="luego"><p class="rotulo"><span class="r1">La misma tabla</span> <span class="r2">con tu ruta</span></p><p class="di">En madera, acrílico o impresión digital. La medida y el precio los cuadras con él.</p></div></div>
+    <div class="luego"><p class="rotulo"><span class="r1">La misma tabla</span> <span class="r2">con tu ruta</span></p><p class="di">Elige la ruta y los colores. Acuerda con Heyner el tamaño, el material y el precio.</p></div></div>
     <form id="rapida" autocomplete="off"><label for="voy">¿Para dónde vas?</label><input id="voy" maxlength="16" placeholder="Tu destino" enterkeyhint="go" autocapitalize="characters" spellcheck="false"><div class="caminos"><a class="boton mira" href="#archivo">Ver las tablas</a><button class="boton haz">Diseña tu tabla</button></div></form></div>
   <div class="nota"><button type="button" id="cambia">Cambiar la tabla</button><span>Imagen con IA, tabla de muestra</span></div>
 </div></section>
@@ -39,7 +39,7 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&l
 
 <section id="disena"><div class="mesa"><div id="mia"></div><canvas id="salaMia" class="sala" hidden></canvas><p class="cota">A escala: tabla de 45 cm de ancho, silla de 88 cm de alto</p><p id="dice" aria-hidden="true"></p><button type="button" id="deshace" disabled>Deshacer</button><p id="guiaTec" hidden>Con las flechas del teclado la giras.</p>
     <div class="sitio"><p class="guiaMov">Arrástrala para girarla</p><div class="vistas" id="vistasMia" role="group" aria-label="Cómo verla"><button type="button" data-v="frente" aria-pressed="true">Frente</button><button type="button" data-v="canto">Lado</button><button type="button" data-v="cerca">Cerca</button><button type="button" data-v="sala">En pared</button></div><button type="button" id="miPared">Mi pared</button><label id="talla" hidden><span>Tamaño</span><input type="range" aria-label="Tamaño de la tabla" min=".25" max="1.6" step=".01" value=".7"></label><button type="button" id="alTaller" hidden>Quitar</button><input type="file" id="fotoPared" accept="image/*" hidden></div></div>
-  <form id="taller" autocomplete="off"><div class="titular"><h2>Ponle tu ruta</h2><p>Con el destino y un color ya la puedes pedir. Lo demás es si quieres.</p></div>
+  <form id="taller" autocomplete="off"><div class="titular"><h2>Ponle tu ruta</h2><p>Escribe el destino y elige un color para cotizar tu tabla.</p></div>
     <div class="paso"><h3><i>1</i>¿Qué dice?</h3>
     <label class="grande">Destino<small id="aDes">Tu barrio, tu negocio, un nombre</small><input name="destino" maxlength="16" aria-describedby="aDes" enterkeyhint="done"></label>
     <div class="tres"><label>Número<small id="aNum">El de la ruta, tu casa o un año</small><input name="numero" maxlength="5" aria-describedby="aNum" enterkeyhint="done"></label><label>Vía<small id="aVia">K.7ª, C.26, tu calle</small><input name="via1" maxlength="10" aria-describedby="aVia" enterkeyhint="done"></label></div>
@@ -55,7 +55,7 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&l
     <fieldset><legend>Colores sueltos</legend><div class="sueltos"><label>Fondo<input type="color" name="fondo"></label><label>Letras<input type="color" name="c1"></label><label>Detalles<input type="color" name="c2"></label><label>Franja<input type="color" name="banda"></label></div></fieldset></details>
     <p id="ojo" role="status"></p>
     <p id="sobra" hidden><span></span> <button type="button">Borrar lo de la muestra</button></p>
-    <div class="cierre"><p><b id="resumen"></b><span>Precio: …</span></p><button type="button" class="boton" id="pideYa">Pedir por WhatsApp</button></div>
+    <div class="cierre"><p><b id="resumen"></b><span>Precio por cotizar</span></p><button type="button" class="boton" id="pideYa">Cotizar por WhatsApp</button></div>
     <details class="mas" id="guardar"><summary><span>Guardar o compartir</span></summary>
     <p class="acc"><button type="button" class="raya" id="png">Guardar imagen</button><button type="button" class="raya" id="comparte" hidden>Compartir</button><button type="button" class="raya" id="enlace">Copiar enlace</button><button type="button" class="raya" id="aparta">Guardar en mis tablas</button></p>
     <div id="bases" role="group" aria-label="Partir de otro diseño"><a href="#archivo">Partir de otra tabla</a></div>
@@ -63,10 +63,10 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&l
     <div id="mias" hidden><p id="lbMias">Mis tablas</p><div role="group" aria-labelledby="lbMias"></div></div>
     <p class="fuente">Es un boceto. La medida, el material y los colores finales se cuadran con Heyner antes de hacerla.</p></form></section>
 
-<section id="encargo"><div class="lado"><h2>Pídesela a Heyner</h2><div class="pedido"><div id="mini"></div><div><p id="queLleva"></p><p id="sobraE" hidden>Ojo: todavía lleva cosas de la muestra.</p><a class="raya" href="#disena">Cambiar algo</a></div></div>
+<section id="encargo"><div class="lado"><h2>Cotiza con Heyner</h2><div class="pedido"><div id="mini"></div><div><p id="queLleva"></p><p id="sobraE" hidden>Ojo: todavía lleva cosas de la muestra.</p><a class="raya" href="#disena">Cambiar algo</a></div></div>
     <dl class="datosTabla" id="datosReales"></dl></div><noscript><p>Para diseñar tu tabla aquí hace falta JavaScript. También puedes <a href="https://wa.me/573144017432">escribirle a Heyner por WhatsApp</a>.</p></noscript>
   <form id="pide" novalidate>
-    <p class="entrada">Tu tabla ya va escrita en el mensaje.</p>
+    <p class="entrada">El mensaje incluye tu diseño. Añade tu ciudad para consultar el envío.</p>
     <div id="envio"></div>
     <div id="listo" hidden tabindex="-1"><p></p><p class="acc"></p></div>
     <details class="mas" id="extra"><summary><span>Añadir algo al mensaje<small>Tu nombre, cuántas quieres o una nota</small></span></summary>

@@ -3,7 +3,7 @@
 HTML, CSS y JavaScript, sin compilación. La web está en `web/`.
 
 ## Cambiar datos del negocio
-Todo está en `web/config.js`. Lo que se deja vacío sale en la página como «…» y el mensaje de WhatsApp lo pregunta.
+Todo está en `web/config.js`. Los campos sin confirmar aparecen como consultas y se preguntan en el borrador de WhatsApp. Mantén en blanco los datos que desconozcas.
 
 ## Qué falta pedirle a Heyner
 Mensaje listo para copiar:

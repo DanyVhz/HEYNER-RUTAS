@@ -11,9 +11,19 @@ window.HR ??= {}; HR.foto = foto;
 HR.buseta = () => `<div class="buseta"><img class="caja" src="${foto('buseta')}" alt=""><img class="rueda" src="${foto('rueda')}" alt=""><img class="rueda" src="${foto('rueda')}" alt=""></div>`;
 const copia = async (t, ok) => { try { await navigator.clipboard.writeText(t); avisa(ok); return true; } catch { avisa('No se pudo copiar. Selecciona el texto.'); return false; } };
 
-/* lo que Heyner todavía no ha confirmado sale con puntos suspensivos: no se rellena con suposiciones */
-const PREGUNTA = '…', DATOS = [['Precio', CONFIG.desde && 'Desde ' + CONFIG.desde], ['Medida', CONFIG.medidas, 'Las de bus son de 45 × 45 cm, más la media luna.'], ['Material', CONFIG.materiales, 'Trabaja madera, acrílico e impresión digital.'], ['Tiempo', CONFIG.entrega], ['Envíos', CONFIG.envios]];
-const ponDatos = dl => dl.replaceChildren(...DATOS.map(([k, v, nota]) => { const d = h('div'), dd = h('dd', v ? '' : 'falta', v || ''); if (!v) { const p = h('span', '', PREGUNTA); p.setAttribute('aria-hidden', 'true'); dd.append(p, h('span', 'oculto', 'Por confirmar')); } if (nota && !v) dd.append(h('small', '', nota)); d.append(h('dt', '', k), dd); return d; }));
+/* Los datos confirmados prevalecen sobre las indicaciones para cotizar. */
+const DATOS = [
+  ['Precio', CONFIG.desde && 'Desde ' + CONFIG.desde, 'Cotización por diseño'],
+  ['Medida', CONFIG.medidas, 'Indica el ancho que necesitas'],
+  ['Material', CONFIG.materiales, 'Pregunta por los acabados disponibles'],
+  ['Tiempo', CONFIG.entrega, 'Confirma la fecha con Heyner'],
+  ['Envíos', CONFIG.envios, 'Indica tu ciudad para cotizar el envío']
+];
+const ponDatos = dl => dl.replaceChildren(...DATOS.map(([k, v, consulta]) => {
+  const d = h('div');
+  d.append(h('dt', '', k), h('dd', v ? '' : 'falta', v || consulta));
+  return d;
+}));
 
 Tabla.listas().finally(() => {
   const carga1 = async q => { const i = new Image(); i.src = foto(q); await i.decode(); return i; };
@@ -180,13 +190,13 @@ Tabla.listas().finally(() => {
   /* el color, por su nombre: a Heyner no le sirve un código. El tono exacto va en el enlace del diseño */
   const colorDe = x => { const [r, g, b] = [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0; if (l < .13) return 'negro'; if (l > .93) return 'blanco'; if (s < .12) return l < .4 ? 'gris oscuro' : l > .75 ? 'blanco' : 'gris'; const t = ((M === r ? (g - b) / d + 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60) % 360; if (t >= 25 && t < 70 && l > .72) return 'crema'; const n = t < 14 || t >= 345 ? (l < .26 ? 'vinotinto' : l > .7 ? 'rosado' : 'rojo') : t < 40 ? (l < .33 ? 'café' : 'naranja') : t < 66 ? 'amarillo' : t < 92 ? 'verde limón' : t < 170 ? 'verde' : t < 200 ? 'turquesa' : t < 255 ? 'azul' : t < 310 ? 'morado' : l < .4 ? 'vinotinto' : 'fucsia'; return n + (/(verde|azul|rojo|morado)$/.test(n) ? (l < .22 ? ' oscuro' : l > .62 ? ' claro' : '') : ''); };
   /* pregunta por lo que la página todavía no dice */
-  const pideDatos = () => { const f = [!CONFIG.desde && 'precio', !CONFIG.medidas && 'medida', !CONFIG.materiales && 'material', !CONFIG.entrega && 'tiempo', !CONFIG.envios && 'envío'].filter(Boolean); return f.length ? '\n\n¿Me cuentas ' + (f.length > 1 ? f.slice(0, -1).join(', ') + ' y ' + f.at(-1) : f[0]) + '?' : ''; };
+  const pideDatos = () => { const f = [!CONFIG.desde && 'precio', !CONFIG.medidas && 'medida', !CONFIG.materiales && 'material', !CONFIG.entrega && 'tiempo', !CONFIG.envios && 'envío'].filter(Boolean); return f.length ? '\n\n¿Me confirmas ' + (f.length > 1 ? f.slice(0, -1).join(', ') + ' y ' + f.at(-1) : f[0]) + '?' : ''; };
   /* solo lleva lo que la persona puso: lo que está vacío no aparece */
   const mensaje = () => {
     const e = estado(), t = k => MAY(e[k].trim()), aux = e.formato === 'auxiliar', n = cuantas(), vias = [t('via1'), t('via2')].filter(Boolean), l = lugares(e).slice(0, 5), yo = [pv('nombre') && 'Soy ' + pv('nombre'), pv('ciudad') && 'de ' + pv('ciudad')];
     const quien = yo[0] ? yo.filter(Boolean).join(', ') + '. ' : yo[1] ? 'Escribo desde ' + pv('ciudad') + '. ' : '';
     const linea = [['Destino', t('destino')], ['Número', !aux && t('numero')], ['Encima del número', !aux && t('empresa')], [vias.length > 1 ? 'Vías' : 'Vía', vias.join(' y ')], ['Pasa por', l.join(', ')], ['Colores', `fondo ${colorDe(e.fondo)}, letras en ${colorDe(e.c1)}, detalles en ${colorDe(e.c2)}` + (vias.length ? `, franja en ${colorDe(e.banda)}` : '')], ['Forma', aux && 'auxiliar, sin media luna'], ['Acabado', e.acabado === 'vivida' && 'con años encima'], ['Cantidad', String(n)], ['Es para', pv('uso').toLowerCase()], ['Observaciones', pv('notas')]].filter(q => q[1]).map(q => `${q[0]}: ${q[1]}`);
-    return [`Hola, Heyner. ${quien}Quiero encargar ${n === 1 ? 'una tabla' : n + ' tablas'} de ruta.`, '', ...linea, ...(/^https?:/.test(location.protocol) ? ['', 'Así se ve: ' + enlace()] : [])].join('\n') + pideDatos();
+    return [`Hola, Heyner. ${quien}Me gustaría cotizar ${n === 1 ? 'una tabla' : n + ' tablas'} de ruta.`, '', ...linea, ...(/^https?:/.test(location.protocol) ? ['', 'Así se ve: ' + enlace()] : [])].join('\n') + pideDatos();
   };
   HR.previo = () => { $('#previo').textContent = mensaje(); };
   const abreWA = t => { const a = h('a'); a.href = wa(t); a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); };
@@ -199,9 +209,9 @@ Tabla.listas().finally(() => {
   /* una tabla sin nada escrito no es un encargo: se avisa una vez y se deja seguir */
   const vacia = () => { const e = estado(); return !['destino', 'numero', 'via1', 'via2', 'lugares'].some(k => MAY(e[k].trim())); };
   const manda = () => { if (!W) return porIG(); abreWA(mensaje()); listo('WhatsApp se abre con el mensaje escrito. Falta que toques Enviar: hasta entonces Heyner no lo ha recibido.', enlaceA('¿No se abrió? Ábrelo aquí', wa(mensaje())), bCopia()); };
-  /* «Pedir por WhatsApp» del diseñador hace lo mismo sin pasar por aquí */ $('#pideYa').onclick = () => { if (vacia()) { avisa('Escríbele primero un destino a tu tabla.'); return c('destino').focus(); } if (!W) { ir('encargo'); return porIG(); } abreWA(mensaje()); avisa('Se abre WhatsApp con tu tabla. Falta que toques Enviar.'); };
+  /* «Cotizar por WhatsApp» del diseñador hace lo mismo sin pasar por aquí */ $('#pideYa').onclick = () => { if (vacia()) { avisa('Escríbele primero un destino a tu tabla.'); return c('destino').focus(); } if (!W) { ir('encargo'); return porIG(); } abreWA(mensaje()); avisa('Se abre WhatsApp con tu tabla. Falta que toques Enviar.'); };
   P.onsubmit = e => { e.preventDefault(); if (!vacia()) return manda(); const si = h('button', 'raya', 'Escribir el destino'), no = h('button', 'raya', 'Seguir sin texto'); si.type = no.type = 'button'; si.onclick = () => { ir('disena'); setTimeout(() => c('destino').focus({ preventScroll: true }), quieto.matches ? 0 : 1400); }; no.onclick = manda; listo('Tu tabla todavía no dice nada. Escríbele un destino para que Heyner sepa qué pintar.', si, no); };
-  $$('.datosTabla').forEach(ponDatos); $('.cierre span').textContent = 'Precio: ' + (CONFIG.desde ? 'desde ' + CONFIG.desde : PREGUNTA); HR.previo();
+  $$('.datosTabla').forEach(ponDatos); $('.cierre span').textContent = 'Precio: ' + (CONFIG.desde ? 'desde ' + CONFIG.desde : 'por cotizar'); HR.previo();
   const D = $('#datos'); const an = h('a', '', '@' + CONFIG.instagram); an.href = ig; if (W) { const w = enlaceA('WhatsApp ' + tel, wa('Hola, Heyner. Vi tu página y quiero preguntarte por una tabla de ruta.')); w.className = ''; D.append(w); } D.append(an, h('span', '', [CONFIG.ciudad, CONFIG.direccion, CONFIG.horario].filter(Boolean).join(' · ')));
 
   /* ---------- el oficio, paso a paso ---------- */
@@ -215,7 +225,7 @@ Tabla.listas().finally(() => {
   const conPermiso = l => l.filter(q => { if (q.permiso === true) return true; console.warn('Foto sin publicar, falta «permiso: true» en config.js:', q.foto); return false; });
   const fotos = (caja, l) => caja.replaceChildren(...l.map((q, i) => { const f = h('figure'), b = h('button'), m = new Image(q.ancho, q.alto), fc = h('figcaption'); m.src = q.foto; m.alt = q.texto; m.loading = 'lazy'; b.type = 'button'; b.setAttribute('aria-label', 'Ampliar: ' + q.texto); b.append(m); b.onclick = () => amplia(l, i); fc.append(h('b', '', q.texto)); const s = [q.material, q.medida, q.fecha].filter(Boolean).join(' · '); if (s) fc.append(h('span', '', s)); f.append(b, fc); return f; }));
   let lupa; const amplia = (l, i) => { if (!lupa) { lupa = h('dialog'); lupa.id = 'lupa'; const x = h('button', 'cierra', 'Cerrar'); x.type = 'button'; x.onclick = () => lupa.close(); lupa.append(x, h('div'), h('p')); lupa.onclick = e => e.target === lupa && lupa.close(); document.body.append(lupa); } const q = l[i], m = new Image(q.ancho, q.alto); m.src = q.foto; m.alt = q.texto; lupa.setAttribute('aria-label', q.texto); lupa.children[1].replaceChildren(m); const p = lupa.children[2]; p.textContent = [q.texto, q.material, q.medida, q.fecha].filter(Boolean).join(' · ') + ' '; if (W) p.append(enlaceA('Preguntar por una parecida', wa(`Hola, Heyner. Vi en tu página «${q.texto}» y quiero una parecida.`))); lupa.showModal(); };
-  { const tr = conPermiso(CONFIG.trabajos), ta = conPermiso(CONFIG.taller), T = $('#hechasTxt'); if (tr.length) { T.append(h('p', '', 'Tablas que ya entregó, en fotos de verdad.')); fotos($('#hechas .fotos'), tr); } else { $('#hechas').classList.add('vacia'); const p = h('p', '', 'Aquí van a ir fotos de tablas hechas por él. Por ahora no hay: todo lo que ves en esta página son diseños de muestra. Si quieres ver trabajos suyos, pídeselos.'), a = h('p', 'acc'); if (W) a.append(enlaceA('Pedirle fotos por WhatsApp', wa('Hola, Heyner. ¿Me mandas fotos de tablas que hayas hecho?'))); a.append(enlaceA('Su Instagram', ig)); T.append(p, a); } if (ta.length) { $('#fotosTaller').hidden = false; fotos($('#fotosTaller'), ta); } }
+  { const tr = conPermiso(CONFIG.trabajos), ta = conPermiso(CONFIG.taller), T = $('#hechasTxt'); if (tr.length) { T.append(h('p', '', 'Tablas que ya entregó, en fotos de verdad.')); fotos($('#hechas .fotos'), tr); } else { $('#hechas').classList.add('vacia'); const p = h('p', '', 'Las tablas de esta web son diseños de muestra. Para ver piezas hechas por Heyner, consulta su Instagram o pídele fotos de una ruta que te interese.'), a = h('p', 'acc'); if (W) a.append(enlaceA('Pedirle fotos por WhatsApp', wa('Hola, Heyner. ¿Me mandas fotos de tablas que hayas hecho?'))); a.append(enlaceA('Su Instagram', ig)); T.append(p, a); } if (ta.length) { $('#fotosTaller').hidden = false; fotos($('#fotosTaller'), ta); } }
 
   /* ---------- navegación: la línea marca la parada ---------- */
   function ir(id) { $$('dialog[open]').forEach(d => d.close()); const s = document.getElementById(id); if (!s) return; if (HR.desliza) requestAnimationFrame(() => HR.desliza(s)); else s.scrollIntoView({ behavior: suave() }); s.tabIndex = -1; s.focus({ preventScroll: true }); }

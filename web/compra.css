@@ -91,3 +91,11 @@ html:is(.en-portada,.en-pedido,.antes,.intro) #habla,body:has(dialog[open]) #hab
 .marca{white-space:nowrap}
 @media(max-width:1000px){#habla{min-height:46px;padding-inline:16px;font-size:15.5px;bottom:44px}.ficha .abajo{grid-template-columns:1.5fr 1fr}}
 @media(max-width:374px){#cab .wa{margin-right:14px;padding-inline:12px;font-size:15px}#cab .marca{font-size:21px}.cierre{gap:10px}.cierre b{font-size:17px}.cierre .boton{padding-inline:10px;font-size:15.5px}.ficha .abajo .boton,.ficha .abajo .raya{font-size:15.5px;padding-inline:6px}}
+
+/* En móviles estrechos el resumen y la acción conservan el ancho del formulario. */
+@media(max-width:420px){
+  #taller .cierre{flex-wrap:wrap;row-gap:8px}
+  #taller .cierre p{flex:1 1 98px}
+  #taller .cierre .boton{flex:1 0 auto;max-width:100%;min-height:44px;white-space:normal}
+}
+@media(max-width:420px){#taller{grid-template-columns:minmax(0,1fr);min-width:0}#taller .paso,#taller fieldset{min-width:0}}

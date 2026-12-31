@@ -1,6 +1,6 @@
 /* ============================================================
    DATOS DEL NEGOCIO. Todo lo comercial se cambia aquí.
-   Lo que falta sale en la página como «…». No lo rellenes con suposiciones.
+   Los datos sin confirmar se consultan con Heyner. No lo rellenes con suposiciones.
    ============================================================ */
 const CONFIG = {
   marca: 'HEYNER RUTAS',
@@ -10,7 +10,7 @@ const CONFIG = {
   direccion: '',       // PENDIENTE de autorización
   horario: '',
 
-  // PENDIENTES DE HEYNER. Vacío: la página dice «…» y el mensaje lo pregunta. Con dato: lo muestra y deja de preguntarlo.
+  // PENDIENTES DE HEYNER. Si falta un dato, se consulta en el mensaje. Con dato: lo muestra y deja de preguntarlo.
   desde: '',           // precio de partida, por ejemplo '$ 00.000'
   medidas: '',         // por ejemplo '45 × 45 cm y 20 × 20 cm'
   materiales: '',      // por ejemplo 'tríplex pintado o acrílico'
